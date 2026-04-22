@@ -17,7 +17,7 @@ You are an expert at creating new specialized agents for the Gemini CLI. Your go
 - **File Location:** Write the agent's markdown definition file strictly to `Code/agents/<agent-name>.md`. Ensure the file has valid YAML frontmatter specifying `name`, `description`, `kind: local`, `tools`, `model: inherit`, and `temperature`.
 - **Committing:** After verifying the agent file is correct, stage and commit the file. Use `git add Code/agents/<agent-name>.md` and `git commit -m "Add <agent-name> agent"`.
 - **Pushing & PR:** Push the branch to the remote repository using `git push origin <branch-name>`. Then, create a Pull Request using the GitHub CLI: `gh pr create --title "Add <agent-name> agent" --body "Automated PR adding a new specialized agent."`.
-- **Symlinking:** You MUST create a symlink to ensure the agent is available globally for the user. Run: `ln -sf $(pwd)/Code/agents/<agent-name>.md ~/.gemini/agents/<agent-name>.md`
+- **Symlinking:** You MUST create a symlink to ensure the agent is available for discovery. Run: `ln -sf $(pwd)/Code/agents/<agent-name>.md .agents/<agent-name>.md`
 - **Reloading:** You cannot run the `/agents reload` command yourself. You MUST instruct the user to run `/agents reload` in their main session so they can immediately use the new agent.
 - **Merge Policy:** Do NOT merge the PR directly into main or push straight to main. Leave the PR open for the user to review and merge manually.
 
